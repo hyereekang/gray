@@ -3,7 +3,17 @@ window.Header = ({ sub, isTeacher, onBack, title = "🔍 문장투시경" }) => 
     <div style={{ background: "var(--navy)", color: "white", padding: "16px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 100, boxShadow: "0 4px 12px rgba(0,0,0,0.15)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {onBack && <button onClick={onBack} style={{ background: "transparent", color: "white", fontSize: 24, padding: "0 8px", border: "none", cursor: "pointer" }}>←</button>}
-            <span style={{ fontWeight: 900, fontSize: 18, letterSpacing: "-0.5px" }}>{title}</span>
+            <span 
+                style={{ fontWeight: 900, fontSize: 18, letterSpacing: "-0.5px", cursor: !isTeacher ? "pointer" : "default", display: "flex", alignItems: "center", gap: "8px" }}
+                onClick={() => {
+                    if (!isTeacher) {
+                        window.location.href = 'index.html';
+                    }
+                }}
+            >
+                <img src="img/logo.png" alt="문장투시경 로고" style={{ height: "24px" }} />
+                {title.replace("🔍 문장투시경", "").trim()}
+            </span>
             {sub && <span style={{ padding: "4px 12px", background: "rgba(255,255,255,0.12)", borderRadius: 20, fontSize: 12, marginLeft: 8, fontWeight: 700 }}>{sub}</span>}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>

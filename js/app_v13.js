@@ -4,7 +4,16 @@ const Header = ({ sub, isTeacher, onBack }) => (
     <div style={{ background: "#1a3a5c", color: "white", padding: "16px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 100, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             {onBack && <button onClick={onBack} style={{ background: "transparent", color: "white", fontSize: 24, padding: "0 8px" }}>←</button>}
-            <span style={{ fontWeight: 800, fontSize: 20 }}>🔍 문장투시경</span>
+            <span 
+                style={{ fontWeight: 800, fontSize: 20, cursor: !isTeacher ? "pointer" : "default", display: "flex", alignItems: "center", gap: "8px" }}
+                onClick={() => {
+                    if (!isTeacher) {
+                        window.location.href = 'index.html';
+                    }
+                }}
+            >
+                <img src="img/logo.png" alt="문장투시경 로고" style={{ height: "24px" }} />
+            </span>
             {sub && <span style={{ padding: "4px 12px", background: "rgba(255,255,255,0.15)", borderRadius: 8, fontSize: 12, marginLeft: 8 }}>{sub}</span>}
         </div>
         {isTeacher && <span style={{ background: "#e67e22", borderRadius: 20, padding: "6px 16px", fontSize: 12, fontWeight: 700 }}>🧑‍🏫 교사 모드</span>}
@@ -465,7 +474,7 @@ function App() {
                                             {u.tags.map(t => <Badge key={t}>{t}</Badge>)}
                                         </div>
                                     </div>
-                                    <div style={{ textAlign: "right", fontSize: 13, fontWeight: 800, color: "#4f46e5", marginTop: 20, cursor: "pointer" }} onClick={() => { setSelectedUnit(u); setScreen("ANALYSIS"); }}>
+                                    <div style={{ textAlign: "right", fontSize: 13, fontWeight: 800, color: "#4f46e5", marginTop: "auto", cursor: "pointer" }} onClick={() => { setSelectedUnit(u); setScreen("ANALYSIS"); }}>
                                         시작하기 →
                                     </div>
                                 </div>

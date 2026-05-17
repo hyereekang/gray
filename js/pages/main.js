@@ -541,7 +541,7 @@ function App() {
                                     {u.tags.map(t => <Badge key={t}>{t}</Badge>)}
                                 </div>
                             </div>
-                            <div style={{ textAlign: "right" }}>
+                            <div style={{ textAlign: "right", marginTop: "auto" }}>
                                 <button className="start-btn" onClick={() => { setSelectedUnit(u); setScreen("ANALYSIS"); }}>시작하기 →</button>
                             </div>
                         </div>
