@@ -1,9 +1,9 @@
 const { useState, useEffect } = React;
 
 const Header = ({ sub, isTeacher, onBack }) => (
-    <div style={{ background: "#1a3a5c", color: "white", padding: "16px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 100, boxShadow: "0 2px 10px rgba(0,0,0,0.1)" }}>
+    <div style={{ background: "white", color: "#1a2744", borderBottom: "1px solid #4A9FE0", padding: "16px 24px", display: "flex", justifyContent: "space-between", alignItems: "center", position: "sticky", top: 0, zIndex: 100, boxShadow: "0 2px 10px rgba(0,0,0,0.05)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            {onBack && <button onClick={onBack} style={{ background: "transparent", color: "white", fontSize: 24, padding: "0 8px" }}>←</button>}
+            {onBack && <button onClick={onBack} style={{ background: "transparent", color: "#4A9FE0", fontSize: 24, padding: "0 8px" }}>←</button>}
             <span 
                 style={{ fontWeight: 800, fontSize: 20, cursor: !isTeacher ? "pointer" : "default", display: "flex", alignItems: "center", gap: "8px" }}
                 onClick={() => {
@@ -12,11 +12,11 @@ const Header = ({ sub, isTeacher, onBack }) => (
                     }
                 }}
             >
-                <img src="img/logo.png" alt="문장투시경 로고" style={{ height: "24px" }} />
+                <img src="img/logo-normal.png" alt="문장투시경 로고" style={{ height: "24px" }} />
             </span>
-            {sub && <span style={{ padding: "4px 12px", background: "rgba(255,255,255,0.15)", borderRadius: 8, fontSize: 12, marginLeft: 8 }}>{sub}</span>}
+            {sub && <span style={{ padding: "4px 12px", background: "#EEF6FF", color: "#4A9FE0", borderRadius: 8, fontSize: 12, marginLeft: 8, fontWeight: 700 }}>{sub}</span>}
         </div>
-        {isTeacher && <span style={{ background: "#e67e22", borderRadius: 20, padding: "6px 16px", fontSize: 12, fontWeight: 700 }}>🧑‍🏫 교사 모드</span>}
+        {isTeacher && <span style={{ background: "#e67e22", color: "white", borderRadius: 20, padding: "6px 16px", fontSize: 12, fontWeight: 700 }}>🧑‍🏫 교사 모드</span>}
     </div>
 );
 
