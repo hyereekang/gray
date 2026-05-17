@@ -7,6 +7,24 @@ window.Header = ({ sub, isTeacher, onBack, title = "🔍 문장투시경" }) => 
             {sub && <span style={{ padding: "4px 12px", background: "rgba(255,255,255,0.12)", borderRadius: 20, fontSize: 12, marginLeft: 8, fontWeight: 700 }}>{sub}</span>}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            {isTeacher && (
+                <button 
+                    onClick={() => {
+                        const students = ["박지훈", "김민수", "이유진", "최수아", "정우성"];
+                        const randomStudent = students[Math.floor(Math.random() * students.length)];
+                        sessionStorage.setItem('isLoggedIn', 'true');
+                        sessionStorage.setItem('userRole', 'student');
+                        sessionStorage.setItem('studentName', randomStudent);
+                        alert(`해당 반의 임의의 학생(${randomStudent}) 모드로 전환합니다.`);
+                        window.location.href = 'main.html';
+                    }}
+                    style={{ background: "rgba(255,255,255,0.2)", border: "1px solid rgba(255,255,255,0.5)", color: "white", borderRadius: 20, padding: "6px 16px", fontSize: 11, fontWeight: 700, cursor: "pointer", transition: "all 0.2s" }}
+                    onMouseOver={(e) => e.target.style.background = "rgba(255,255,255,0.3)"}
+                    onMouseOut={(e) => e.target.style.background = "rgba(255,255,255,0.2)"}
+                >
+                    🧑‍🎓 학생 모드 보러가기
+                </button>
+            )}
             {isTeacher && <span style={{ background: "var(--sky)", borderRadius: 20, padding: "6px 16px", fontSize: 11, fontWeight: 900, textTransform: "uppercase" }}>🧑‍🏫 교사 모드</span>}
         </div>
     </div>

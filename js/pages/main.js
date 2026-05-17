@@ -500,9 +500,11 @@ function App() {
         }
     };
 
-    if (screen === "HOME") return (
+    if (screen === "HOME") {
+        const studentName = sessionStorage.getItem('studentName') || "박지훈";
+        return (
         <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
-            <Header isTeacher={isTeacher} sub={isTeacher ? "김수현 교사 (3학년 1반)" : "박지훈 학생"} title={isTeacher ? "🔍 문장투시경 Admin" : "🔍 문장투시경"} />
+            <Header isTeacher={isTeacher} sub={isTeacher ? "김수현 교사 (3학년 1반)" : `${studentName} 학생`} title={isTeacher ? "🔍 문장투시경 Admin" : "🔍 문장투시경"} />
             <div style={{ maxWidth: 1000, margin: "40px auto", padding: "0 24px" }}>
                 <div className="home-tabs">
                     {!isTeacher ? (
@@ -548,6 +550,7 @@ function App() {
             </div>
         </div>
     );
+    }
 
     if (screen === "ANALYSIS") return (
         <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
